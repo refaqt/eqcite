@@ -29,6 +29,8 @@ Python tooling for **frequency response (FRF) estimation** and **stability / cha
 | `src/eqcite/tools/` | Standalone tools (e.g. acquisition UI, G-code helpers, channel fill) |
 | `config/` | Example experiment JSON and `sensitivities.json` |
 | `tests/` | Unit tests |
+| `.github/workflows/ci.yml` | Runs the tests (Linux and Windows) and the doqs checks on every pull request |
+| `okh.toml`, `LICENSES/` | Project manifest and licence texts that doqs needs |
 | `pyproject.toml` | Package definition; reads its dependencies from `requirements.txt` |
 | `docs/` | Architecture, onboarding, `decisions/`, `mistakes/`, `log/`, and reference material |
 | `.agents-local/` | Agent rules and coding patterns for this repository only |
