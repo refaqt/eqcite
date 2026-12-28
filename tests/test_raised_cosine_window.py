@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from src import frf_estimation, signal_processing
+from eqcite import frf_estimation, signal_processing
 
 
 class TestRaisedCosineWindowParams(unittest.TestCase):

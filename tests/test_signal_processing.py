@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 from scipy import signal
 
-from src import signal_processing
+from eqcite import signal_processing
 
 
 class TestNoiseWindow(unittest.TestCase):

@@ -4,12 +4,12 @@ Python tooling for **frequency response (FRF) estimation** and **stability/chatt
 
 ## What this repo contains
 
-- `src/gui/`: desktop GUI for FRF and stability workflows, save/load analysis snapshots, and export results.
-- `src/main.py`: script-like entry point that runs FRF or stability pipelines from a default config.
-- `src/load_data.py`: measurement/simulation loading plus experiment-schema variable mapping.
-- `src/experiment_config.py`: schema helpers for the new FRF experiment model (catalog, mapping, expressions, analysis I/O).
-- `src/frf_estimation.py`: FRF computation and plotting utilities.
-- `src/stability_measurement.py`: stability/chatter processing.
+- `src/eqcite/gui/`: desktop GUI for FRF and stability workflows, save/load analysis snapshots, and export results.
+- `src/eqcite/main.py`: script-like entry point that runs FRF or stability pipelines from a default config.
+- `src/eqcite/load_data.py`: measurement/simulation loading plus experiment-schema variable mapping.
+- `src/eqcite/experiment_config.py`: schema helpers for the new FRF experiment model (catalog, mapping, expressions, analysis I/O).
+- `src/eqcite/frf_estimation.py`: FRF computation and plotting utilities.
+- `src/eqcite/stability_measurement.py`: stability/chatter processing.
 
 More details live in `docs/onboarding.md` and `docs/architecture.md`.
 
@@ -20,18 +20,18 @@ More details live in `docs/onboarding.md` and `docs/architecture.md`.
 
 ## Setup
 
-Run from the repository root:
+Clone with `git clone --recurse-submodules https://github.com/refaqt/eqcite.git`, then run from the repository root:
 
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -e .
 ```
 
 ## Run the GUI (recommended)
 
 ```powershell
-python -m src.gui.app
+python -m eqcite.gui.app
 ```
 
 The GUI includes:
@@ -44,10 +44,10 @@ The GUI includes:
 ## Run the CLI-style pipeline
 
 ```powershell
-python -m src.main
+python -m eqcite.main
 ```
 
-Current behavior in `src/main.py`:
+Current behavior in `src/eqcite/main.py`:
 
 - uses hard-coded `DEFAULT_CONFIG` (`config/config_before_cabinet_assembly.json`)
 - dispatches by `analysis_type` (`frf` or `stability_measurement`)
@@ -70,11 +70,11 @@ Useful examples:
 ## Data sources
 
 - `data_source: "file"`: load measurement CSV files from `file_paths_x` / `file_paths_y` (FRF) or `file_paths` (stability).
-- `data_source: "simulation"`: generate synthetic FRF inputs/outputs via `src/simulate_system.py`.
+- `data_source: "simulation"`: generate synthetic FRF inputs/outputs via `src/eqcite/simulate_system.py`.
 
 ## CSV assumptions
 
-`src/signal_processing.py::load_csv_file()` expects:
+`src/eqcite/signal_processing.py::load_csv_file()` expects:
 
 1. first line containing sample-rate text like `Samples per sec. = XXXXX/1`
 2. CSV data after the header section (loader skips fixed header rows)
@@ -83,7 +83,6 @@ Useful examples:
 ## Tests
 
 ```powershell
-$env:PYTHONPATH="."
 python -m unittest discover -s tests -p "test*.py" -v
 ```
 

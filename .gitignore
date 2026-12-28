@@ -19,3 +19,14 @@ __pycache__/
 
 # Local Cursor backups (agent migration exports)
 .cursor/_backup*
+
+# Python packaging
+*.egg-info/
+/build/
+/dist/
+
+# Written by doqs for FreeCAD work, which this repository does not have
+/.mcp.json
+
+# Skill links made by .agents/scripts/link_skills.sh at the start of each session.
+/.claude/skills/

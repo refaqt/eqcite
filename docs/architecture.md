@@ -4,31 +4,39 @@ High-level map of this repository. Update when layout, entry points, or major mo
 
 ## Purpose
 
-Python tooling for **frequency response (FRF) estimation** and **stability / chatter-related measurement** from time-series data (CSV), plus utilities for **data acquisition** (e.g. serial devices). Broader product specs live under `docs/specs/`.
+Python tooling for **frequency response (FRF) estimation** and **stability / chatter-related measurement** from time-series data (CSV), plus utilities for **data acquisition** (e.g. serial devices).
 
 ## Repository layout
 
 | Path | Role |
 |------|------|
-| `src/` | Main Python package: pipelines, signal/FRF logic, stability analysis |
-| `src/main.py` | CLI-style entry: loads JSON experiment config, runs FRF or stability pipeline |
-| `src/frf_estimation.py` | Canonical FRF computation and plotting utilities |
-| `src/load_data.py` | CSV/simulation loading: new **experiment schema** builds named variables from catalog + mapping + expressions; legacy path uses `sensitivities.json` + `sensor_model` |
-| `src/stability_measurement.py` | Stability measurement / spectrogram-style analysis on CSV cycles |
-| `src/stability_lobe_diagram.py` | Stability lobe diagram related logic (see module for current scope) |
-| `src/expression_eval.py` | Restricted AST evaluation for experiment expression variables |
-| `src/experiment_config.py` | Experiment schema helpers: unit normalization, variable kind classification, legacy migration |
-| `src/gui/pages/frf_model.py` | `FrfInputModel` shared between FRF pages |
-| `src/gui/pages/frf_experiment_config.py` | **Experiment configuration** Qt page (Mapping / Sensors / Expressions / Input–Output) |
-| `src/sensor_model.py` | Legacy sensor geometry transforms (used when old channel-mapping pipeline is active) |
-| `src/signal_processing.py` | Shared signal processing |
-| `src/simulate_system.py` | Simulation helpers (importable; driven by config) |
-| `src/smoke_test.py` | Minimal non-pytest smoke checks for core flows |
-| `src/gui/` | Qt (PySide6) desktop GUI (config + results + save/load) |
-| `src/legacy/` | Older scripts kept for reference |
-| `src/tools/` | Standalone tools (e.g. acquisition UI, G-code helpers, channel fill) |
+| `src/eqcite/` | Main Python package: pipelines, signal/FRF logic, stability analysis |
+| `src/eqcite/main.py` | CLI-style entry: loads JSON experiment config, runs FRF or stability pipeline |
+| `src/eqcite/frf_estimation.py` | Canonical FRF computation and plotting utilities |
+| `src/eqcite/load_data.py` | CSV/simulation loading: new **experiment schema** builds named variables from catalog + mapping + expressions; legacy path uses `sensitivities.json` + `sensor_model` |
+| `src/eqcite/stability_measurement.py` | Stability measurement / spectrogram-style analysis on CSV cycles |
+| `src/eqcite/stability_lobe_diagram.py` | Stability lobe diagram related logic (see module for current scope) |
+| `src/eqcite/expression_eval.py` | Restricted AST evaluation for experiment expression variables |
+| `src/eqcite/experiment_config.py` | Experiment schema helpers: unit normalization, variable kind classification, legacy migration |
+| `src/eqcite/gui/pages/frf_model.py` | `FrfInputModel` shared between FRF pages |
+| `src/eqcite/gui/pages/frf_experiment_config.py` | **Experiment configuration** Qt page (Mapping / Sensors / Expressions / Input–Output) |
+| `src/eqcite/sensor_model.py` | Legacy sensor geometry transforms (used when old channel-mapping pipeline is active) |
+| `src/eqcite/signal_processing.py` | Shared signal processing |
+| `src/eqcite/simulate_system.py` | Simulation helpers (importable; driven by config) |
+| `src/eqcite/smoke_test.py` | Minimal non-pytest smoke checks for core flows |
+| `src/eqcite/gui/` | Qt (PySide6) desktop GUI (config + results + save/load) |
+| `src/eqcite/legacy/` | Older scripts kept for reference |
+| `src/eqcite/tools/` | Standalone tools (e.g. acquisition UI, G-code helpers, channel fill) |
 | `config/` | Example experiment JSON and `sensitivities.json` |
-| `docs/` | Architecture, ADRs, skills, mistakes, onboarding, specs |
+| `tests/` | Unit tests |
+| `pyproject.toml` | Package definition; reads its dependencies from `requirements.txt` |
+| `docs/` | Architecture, onboarding, `decisions/`, `mistakes/`, `log/`, and reference material |
+| `.agents-local/` | Agent rules and coding patterns for this repository only |
+| `.agents/` | Submodule: shared agent rules and skills ([refaqt-agents](https://github.com/refaqt/refaqt-agents)) |
+| `doqs/` | Submodule: layout rules and tools ([doqs](https://github.com/refaqt/doqs)) |
+
+The layout follows the doqs shape for a software project in its own repository. See
+[the decision](decisions/2026-12-28_adopt-doqs-layout.md).
 
 ## Data and configuration flow
 
@@ -46,16 +54,16 @@ Python tooling for **frequency response (FRF) estimation** and **stability / cha
 
 ## GUI architecture (PySide6)
 
-- **Entry point**: `python -m src.gui.app`
+- **Entry point**: `python -m eqcite.gui.app`
 - **Core components**:
-  - `src/gui/main_window.py`: top-level shell (`FRF` | `Stability` | `Settings`, toolbar)
-  - `src/gui/analysis_workspace.py`: nested analysis tabs inside each FRF/Stability mode
-  - `src/gui/state.py`: `AnalysisState` (format version 2 snapshot per tab)
-  - `src/gui/persistence.py`: save/load `analysis.json` + app settings (`config/app_settings.json`)
-  - `src/gui/analysis_export.py`: FRF/stability CSV + PNG export and CSV hydrate helpers
-  - `src/gui/plot_widgets.py`: Matplotlib embedding for result tabs
-- **FRF filtering / analysis** (`src/gui/pages/frf.py` → `FrfFilteringPage`): per-signal **linear detrend** is estimated from two quiet regions (before impact and after ringdown) with separate force/response timing fields under `filtering.trend_estimation`; per-axis **filter chains** apply **optional Wiener** to force (`u`) and response after detrending and before windowing; **`filtering.params.wiener.mysize`** configures SciPy’s local Wiener window.
-- **FRF results tabs** (`src/gui/pages/frf.py`):
+  - `src/eqcite/gui/main_window.py`: top-level shell (`FRF` | `Stability` | `Settings`, toolbar)
+  - `src/eqcite/gui/analysis_workspace.py`: nested analysis tabs inside each FRF/Stability mode
+  - `src/eqcite/gui/state.py`: `AnalysisState` (format version 2 snapshot per tab)
+  - `src/eqcite/gui/persistence.py`: save/load `analysis.json` + app settings (`config/app_settings.json`)
+  - `src/eqcite/gui/analysis_export.py`: FRF/stability CSV + PNG export and CSV hydrate helpers
+  - `src/eqcite/gui/plot_widgets.py`: Matplotlib embedding for result tabs
+- **FRF filtering / analysis** (`src/eqcite/gui/pages/frf.py` → `FrfFilteringPage`): per-signal **linear detrend** is estimated from two quiet regions (before impact and after ringdown) with separate force/response timing fields under `filtering.trend_estimation`; per-axis **filter chains** apply **optional Wiener** to force (`u`) and response after detrending and before windowing; **`filtering.params.wiener.mysize`** configures SciPy’s local Wiener window.
+- **FRF results tabs** (`src/eqcite/gui/pages/frf.py`):
   - `Raw signals (mosaic)`: plots raw channels A0..A7 (per direction when available)
   - `Time signals (processing steps)`: plot with per-direction measurement selection + Force/Response selector, and **clickable legend toggles** for raw/bias/window/windowed/filtered traces
   - `FFT magnitude`: FFT magnitude view; supports optional **Average** overlay computed in complex FFT space
@@ -79,14 +87,14 @@ Python tooling for **frequency response (FRF) estimation** and **stability / cha
 
 ### FRF analysis settings
 
-- In the FRF GUI (`src/gui/pages/frf.py`), the sidebar page **Experiment configuration** defines sensors, mapping, expressions, and **per-direction** analysis I/O (force-only inputs, acceleration-only outputs). The page **Analysis settings** contains:
+- In the FRF GUI (`src/eqcite/gui/pages/frf.py`), the sidebar page **Experiment configuration** defines sensors, mapping, expressions, and **per-direction** analysis I/O (force-only inputs, acceleration-only outputs). The page **Analysis settings** contains:
   - **Filtering**: quiet-region linear detrend (force/response configured separately), then optional **Wiener** on force and/or response (independent chains), then windowing (applied before FRF estimation).
   - **Raised-cosine windowing** (Analysis settings): peak-relative **rolloff time**, **window max start**, and **window max end** define the plateau and cosine ramps; legacy `window_pre_seconds` / `window_post_seconds` / `window_beta` are migrated on load.
-  - **Estimation**: FRF estimator selection (`H1`, `H2`, `Hv`, default `Hv`), passed into `src/frf_estimation.py::compute_frf_from_signals()` via `params['estimator_type']`.
+  - **Estimation**: FRF estimator selection (`H1`, `H2`, `Hv`, default `Hv`), passed into `src/eqcite/frf_estimation.py::compute_frf_from_signals()` via `params['estimator_type']`.
 
 ## Embedded / firmware
 
-Project context includes **Arduino + Python** workflows. This clone may not contain `.ino` sources; acquisition here is centered on **Python + pyserial** (e.g. `src/tools/data-acquisition.py` for DataQ DI-2108). Add a firmware subsection here when Arduino sketches live in-repo.
+Project context includes **Arduino + Python** workflows. This clone may not contain `.ino` sources; acquisition here is centered on **Python + pyserial** (e.g. `src/eqcite/tools/data-acquisition.py` for DataQ DI-2108). Add a firmware subsection here when Arduino sketches live in-repo.
 
 ## Dependencies (runtime)
 
