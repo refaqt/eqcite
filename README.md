@@ -95,6 +95,16 @@ python -m unittest discover -s tests -p "test*.py" -v
 
 ## Licence
 
+This repository uses different licences for different kinds of content:
+
+- **Software** (`src/`, `tests/`, `config/`) — [GPL-3.0](LICENSES/GPL-3.0.txt)
+- **Documentation** (`docs/`) — [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt)
+- **Hardware** (none today; the `okh.toml` manifest) — [CERN-OHL-S v2.0](LICENSES/CERN-OHL-S-2.0.txt)
+
+The files in `docs/datasheets/`, `docs/papers/` and `docs/reference-code/` were made by others and keep their own terms.
+
 Copyright © 2025–2026 Refaqt (BE 0804.145.539) and contributors. Contributions are accepted under the [Refaqt Contributor Licence Agreement](https://github.com/refaqt/.github/blob/main/CLA.md).
 
-eqcite is licensed under the GNU General Public License version 3 (GPL-3.0). See [LICENSE](LICENSE).
+The Refaqt name and logo, and the eqcite name and logo, are trademarks and are not covered by the above — see [TRADEMARKS.md](TRADEMARKS.md).
+
+See [LICENSE](LICENSE) for the full overview.

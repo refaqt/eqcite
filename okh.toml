@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2025-2026 Refaqt (BE 0804.145.539) and contributors
+# SPDX-License-Identifier: CERN-OHL-S-2.0
+okhv = "OKH-LOSHv1.0"
+
+name = "eqcite"
+repo = "https://github.com/refaqt/eqcite"
+version = "0.1.0"
+# doqs fixes this field to the hardware licence. This repository holds no hardware design today.
+# Firmware/software is GPL-3.0; docs/media is CC BY-SA 4.0. See README.md / LICENSE.
+license = "CERN-OHL-S-2.0"
+licensor = ["Refaqt"]
+organisation = "Refaqt"
+
+readme = "README.md"
+documentation-language = ["en"]
+
+function = """
+Software that estimates the frequency response (FRF) of a machine and measures
+milling stability from recorded signals.
+"""

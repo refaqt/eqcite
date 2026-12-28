@@ -8,7 +8,7 @@ a desktop program (PySide6) and a script entry point. There is no hardware desig
 
 It follows the doqs layout for a software project in its own repository: the folder shape in
 `doqs/docs/architecture/firmware-and-software.md`, section "Software". It has no `cad/`, `bom/`,
-`architecture/`, `modules/` or `okh.toml`; do not add them.
+`architecture/` or `modules/`; do not add them. `okh.toml` exists because the doqs checks need it.
 
 ## Where things go
 
@@ -32,6 +32,8 @@ It follows the doqs layout for a software project in its own repository: the fol
 - Never commit measurement data or `config/app_settings.json`.
 - People use PowerShell on Windows here. In commands for them, do not use `&&`, `cd /d` or bash
   heredocs. Use `;` or separate commands.
-- `doqs check` fails on the two licence checks, which expect a hardware project. See
-  `docs/decisions/2026-12-28_adopt-doqs-layout.md`. Do not run `doqs generate`, `doqs pre-pr` or
-  `apply_licenses.py`: they replace the GPL-3.0 `LICENSE`.
+- Run `python doqs/doqs.py check` before a pull request. It must pass.
+- Do not run `doqs generate` or `doqs pre-pr`: they make an empty `bom/` and `graph/`, and then the
+  licence check fails. To refresh the licence files, run `python doqs/scripts/apply_licenses.py`.
+- Code is GPL-3.0 and `docs/` is CC BY-SA 4.0. Files made by others keep their own terms: see
+  `docs/LICENSE`.

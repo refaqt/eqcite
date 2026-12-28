@@ -17,15 +17,15 @@ loose in `src/`, so its package was called `src`, a name that any other project 
 - Do not wrap the code in `software/eqcite/`. doqs uses that path inside a machine repository. When
   the project moves to its own repository, the content of that folder becomes the root.
 - Keep one file per decision, mistake and log entry. Patterns move to `.agents-local/`.
-- Keep the licence as it was: GPL-3.0 for the whole repository.
+- Use the doqs licence set. Code stays GPL-3.0. Our own documents change from GPL-3.0 to CC BY-SA 4.0.
 
 ## Consequences
 
 - Commands change: `python -m eqcite.gui.app` replaces `python -m src.gui.app`. Every clone needs
   `pip install -e .` once.
 - Older decisions and mistakes still name old paths. `src/x.py` is now `src/eqcite/x.py`.
-- `doqs check` fails on its two licence checks. They expect an `okh.toml` with a hardware
-  licence, and doqs has no type for a repository with only software. `doqs generate` would replace
-  the GPL-3.0 `LICENSE` with a split over hardware, software and documents, so do not run it here.
+- `doqs check` passes. It needs an `okh.toml` with the hardware licence CERN-OHL-S, although this
+  repository holds no hardware design. The licence files say so.
+- Data sheets, papers and code made by others are named as not covered by our licences.
 - The kit replaces the old `.cursor/` rules and skills. The rules that were true only here moved to
   `.agents-local/rules/repo.md`.
