@@ -1,0 +1,16 @@
+Copyright © 2025–2026 Refaqt (BE 0804.145.539) and contributors.
+Contributions are accepted under the Refaqt Contributor Licence Agreement:
+https://github.com/refaqt/.github/blob/main/CLA.md
+
+Files in this directory are documentation and media (text, images, drawings),
+licensed under Creative Commons Attribution-ShareAlike 4.0 International
+(CC BY-SA 4.0).
+
+Full text: [`/LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)
+
+See the repository root [`LICENSE`](../LICENSE) for the full licensing
+overview, and [`TRADEMARKS.md`](../TRADEMARKS.md) for reserved marks.
+
+Not covered: the files in `datasheets/`, `papers/` and `reference-code/` were
+made by others. They keep their own copyright and terms, and this licence gives
+no rights to them.

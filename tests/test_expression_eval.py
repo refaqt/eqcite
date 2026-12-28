@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-from src import expression_eval
+from eqcite import expression_eval
 
 
 class TestExpressionEval(unittest.TestCase):

@@ -4,7 +4,7 @@ import unittest
 
 from PySide6.QtWidgets import QApplication
 
-from src.gui.pages.frf import FrfFilteringPage
+from eqcite.gui.pages.frf import FrfFilteringPage
 
 
 class FrfFilteringTrendSettingsTests(unittest.TestCase):

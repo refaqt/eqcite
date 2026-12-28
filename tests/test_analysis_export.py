@@ -5,9 +5,9 @@ from pathlib import Path
 
 import numpy as np
 
-from src.experiment_config import experiment_cfg_for_snapshot, uses_new_experiment_schema
-from src import frf_estimation
-from src.gui.analysis_export import (
+from eqcite.experiment_config import experiment_cfg_for_snapshot, uses_new_experiment_schema
+from eqcite import frf_estimation
+from eqcite.gui.analysis_export import (
     _csd_ur_from_frequency_table,
     _read_frequency_csv,
     export_frf_results,
@@ -15,7 +15,7 @@ from src.gui.analysis_export import (
     measurement_keys_for_paths,
     slugify_measurement_key,
 )
-from src.gui.state import ANALYSIS_FORMAT_VERSION, AnalysisState
+from eqcite.gui.state import ANALYSIS_FORMAT_VERSION, AnalysisState
 
 
 class _Step:

@@ -8,9 +8,9 @@ from pathlib import Path
 
 from PySide6.QtWidgets import QApplication
 
-from src.gui.pages.frf_experiment_config import FrfSensorConfigPage
-from src.gui.pages.frf_model import FrfInputModel
-from src.gui.persistence import AppSettings
+from eqcite.gui.pages.frf_experiment_config import FrfSensorConfigPage
+from eqcite.gui.pages.frf_model import FrfInputModel
+from eqcite.gui.persistence import AppSettings
 
 
 def _sample_default_experiment_config() -> dict:

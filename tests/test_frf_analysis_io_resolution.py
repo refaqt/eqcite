@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-from src import experiment_config
+from eqcite import experiment_config
 
 
 def _cfg(
